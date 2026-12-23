@@ -5,19 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>NL / SP 營業額記錄與查詢</title>
+  <title>NL / SP 雙店營業額管理</title>
   <style>
     :root {
       --bg: #f3f5f9;
       --card: #ffffff;
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
+      --nl: #2563eb;
+      --nl-dark: #1d4ed8;
+      --nl-bg: #eff6ff;
+      --sp: #0d9488;
+      --sp-dark: #0f766e;
+      --sp-bg: #f0fdfa;
       --text: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
       --success: #16a34a;
       --danger: #dc2626;
-      --accent-bg: #eff6ff;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -28,52 +31,67 @@
       padding: 16px;
       padding-bottom: 60px;
     }
-    .container { max-width: 1024px; margin: 0 auto; display: grid; gap: 16px; }
+    .container { max-width: 1080px; margin: 0 auto; display: grid; gap: 16px; }
     header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
       background: var(--card); padding: 16px 20px; border-radius: 16px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.06);
     }
     header h1 { margin: 0; font-size: 20px; font-weight: 700; }
-    .status-bar { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+    .status-bar { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
     .btn {
       border: none; border-radius: 12px; padding: 12px 18px; font-size: 16px; font-weight: 600;
       cursor: pointer; transition: 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
+    .btn-nl { background: var(--nl); color: #fff; }
+    .btn-nl:hover { background: var(--nl-dark); }
+    .btn-sp { background: var(--sp); color: #fff; }
+    .btn-sp:hover { background: var(--sp-dark); }
+    .btn:disabled { background: #94a3b8 !important; cursor: not-allowed; }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); padding: 8px 14px; font-size: 14px; }
-    .btn-chip { background: var(--accent-bg); color: var(--primary); padding: 8px 12px; font-size: 14px; border-radius: 10px; }
+    .btn-chip { background: #f1f5f9; color: var(--text); padding: 8px 12px; font-size: 14px; border-radius: 10px; }
     .card {
       background: var(--card); border-radius: 16px; padding: 20px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.06);
     }
     .card-title { font-size: 17px; font-weight: 700; margin: 0 0 14px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+
+    /* 分店切換鈕 */
+    .store-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .store-tabs.three { grid-template-columns: 1fr 1fr 1fr; }
+    .store-tab {
+      padding: 12px 10px; border-radius: 12px; border: 2px solid var(--border);
+      background: #fff; color: var(--muted); font-size: 16px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .store-tab.active-nl { border-color: var(--nl); background: var(--nl-bg); color: var(--nl); }
+    .store-tab.active-sp { border-color: var(--sp); background: var(--sp-bg); color: var(--sp); }
+    .store-tab.active-all { border-color: #475569; background: #f1f5f9; color: #0f172a; }
+
+    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 12px; }
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field.full { grid-column: 1 / -1; }
     label { font-size: 13px; font-weight: 600; color: var(--muted); }
-    input, select {
+    input {
       width: 100%; padding: 12px; border: 1.5px solid var(--border); border-radius: 12px;
-      font-size: 16px; /* 16px 可防止 iPad Safari 自動縮放 */
-      background: #fff; color: var(--text); outline: none;
+      font-size: 16px; background: #fff; color: var(--text); outline: none;
     }
-    input:focus { border-color: var(--primary); }
+    input:focus { border-color: var(--nl); }
     .date-nav { display: flex; gap: 8px; align-items: center; }
     .date-nav input { flex: 1; }
     .preview-box {
-      background: var(--accent-bg); border-radius: 12px; padding: 12px 16px;
+      border-radius: 12px; padding: 12px 16px;
       display: flex; justify-content: space-between; align-items: center; margin-top: 14px;
     }
-    .preview-box span { font-size: 14px; color: var(--muted); font-weight: 600; }
-    .preview-box strong { font-size: 24px; color: var(--primary); }
+    .preview-box.nl { background: var(--nl-bg); color: var(--nl); }
+    .preview-box.sp { background: var(--sp-bg); color: var(--sp); }
+    .preview-box span { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .preview-box strong { font-size: 24px; }
     .quick-notes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
       padding: 12px 22px; border-radius: 99px; color: #fff; font-weight: 600; font-size: 15px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.18); z-index: 999; display: none;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.18); z-index: 999; display: none; max-width: 90vw; text-align: center;
     }
     .toast.ok { background: var(--success); display: block; }
     .toast.err { background: var(--danger); display: block; }
@@ -81,20 +99,29 @@
     .stat-box { background: var(--bg); padding: 12px; border-radius: 12px; }
     .stat-box .k { font-size: 12px; color: var(--muted); font-weight: 600; }
     .stat-box .v { font-size: 20px; font-weight: 700; margin-top: 4px; }
-    .stat-box.highlight { background: var(--accent-bg); }
-    .stat-box.highlight .v { color: var(--primary); }
+    .stat-box.highlight-nl { background: var(--nl-bg); }
+    .stat-box.highlight-nl .v { color: var(--nl); }
+    .stat-box.highlight-sp { background: var(--sp-bg); }
+    .stat-box.highlight-sp .v { color: var(--sp); }
+    .stat-box.highlight-all { background: #e2e8f0; }
     .range-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
     .range-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .table-wrap { overflow-x: auto; margin-top: 14px; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 640px; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 680px; }
     th, td { padding: 12px 10px; text-align: right; border-bottom: 1px solid var(--border); }
-    th:first-child, td:first-child, th:nth-child(2), td:nth-child(2), th:last-child, td:last-child { text-align: left; }
+    th:nth-child(1), td:nth-child(1),
+    th:nth-child(2), td:nth-child(2),
+    th:nth-child(3), td:nth-child(3),
+    th:last-child, td:last-child { text-align: left; }
     th { font-size: 13px; color: var(--muted); background: #f8fafc; position: sticky; top: 0; }
     tbody tr { cursor: pointer; transition: background 0.1s; }
     tbody tr:hover { background: #f1f5f9; }
-    tbody tr.active-row { background: var(--accent-bg); }
+    tbody tr.active-row { background: #fef9c3; }
+    .store-pill { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+    .pill-nl { background: var(--nl-bg); color: var(--nl); }
+    .pill-sp { background: var(--sp-bg); color: var(--sp); }
     .badge-empty { color: #cbd5e1; }
-    @media (min-width: 860px) {
+    @media (min-width: 880px) {
       .top-split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
     }
   </style>
@@ -104,23 +131,29 @@
 <div class="container">
   <header>
     <div>
-      <h1>NL / SP 營業額管理</h1>
-      <div class="status-bar" id="statusText">正在連線 Google Sheet 資料庫...</div>
+      <h1>NL / SP 雙店營業額管理</h1>
+      <div class="status-bar" id="statusText">⏳ 正在連線 Google Sheet 資料庫...</div>
     </div>
     <button class="btn btn-outline" onclick="loadData()">🔄 重新同步</button>
   </header>
 
   <div class="top-split">
-    <!-- 左側：輸入與編輯表單 -->
+    <!-- 左側：輸入 / 編輯帳目 -->
     <section class="card" id="editorCard">
       <h2 class="card-title">
         <span>📝 輸入 / 編輯每日帳目</span>
-        <span id="dayLabel" style="font-size:14px; color:var(--primary);"></span>
+        <span id="dayLabel" style="font-size:14px; color:var(--muted);"></span>
       </h2>
+
+      <label style="display:block; margin-bottom:6px;">1. 選擇要輸入 / 修改的分店</label>
+      <div class="store-tabs">
+        <button type="button" class="store-tab active-nl" id="editTabNL" onclick="setEditStore('NL')">🏪 NL 分店</button>
+        <button type="button" class="store-tab" id="editTabSP" onclick="setEditStore('SP')">🏪 SP 分店</button>
+      </div>
 
       <div class="grid-form">
         <div class="field full">
-          <label>選擇日期（選擇後自動帶入原有資料）</label>
+          <label>2. 選擇日期（切換分店或日期會自動帶入舊資料）</label>
           <div class="date-nav">
             <button type="button" class="btn btn-outline" onclick="shiftDate(-1)">◀ 前一天</button>
             <input type="date" id="fDate" onchange="onDateChange()" />
@@ -162,19 +195,27 @@
         </div>
       </div>
 
-      <div class="preview-box">
+      <div class="preview-box nl" id="previewBox">
         <span>預覽當日 Total</span>
         <strong id="previewTotal">0</strong>
       </div>
 
-      <div style="margin-top:14px; display:flex; gap:10px;">
-        <button class="btn btn-primary" style="flex:1;" id="saveBtn" onclick="saveRecord()">💾 儲存至 Google Sheet</button>
+      <div style="margin-top:14px;">
+        <button class="btn btn-nl" style="width:100%;" id="saveBtn" onclick="saveRecord()">💾 儲存至【NL 分店】</button>
       </div>
     </section>
 
     <!-- 右側：自訂天數總結查詢 -->
     <section class="card">
       <h2 class="card-title">📊 自訂天數總結查詢</h2>
+
+      <label style="display:block; margin-bottom:6px;">選擇查詢分店</label>
+      <div class="store-tabs three">
+        <button type="button" class="store-tab active-nl" id="qTabNL" onclick="setQueryStore('NL')">NL 分店</button>
+        <button type="button" class="store-tab" id="qTabSP" onclick="setQueryStore('SP')">SP 分店</button>
+        <button type="button" class="store-tab" id="qTabALL" onclick="setQueryStore('ALL')">兩店合計</button>
+      </div>
+
       <div class="range-controls">
         <div class="field" style="flex:1; min-width:130px;">
           <label>開始日期</label>
@@ -195,22 +236,22 @@
       </div>
 
       <div class="stats-grid">
-        <div class="stat-box highlight"><div class="k">區間總 Total</div><div class="v" id="sTotal">0</div></div>
+        <div class="stat-box highlight-nl" id="sTotalBox"><div class="k">區間總 Total</div><div class="v" id="sTotal">0</div></div>
         <div class="stat-box"><div class="k">總營業額</div><div class="v" id="sRev">0</div></div>
         <div class="stat-box"><div class="k">總 R</div><div class="v" id="sR">0</div></div>
         <div class="stat-box"><div class="k">總 D</div><div class="v" id="sD">0</div></div>
         <div class="stat-box"><div class="k">總 V</div><div class="v" id="sV">0</div></div>
-        <div class="stat-box"><div class="k">有紀錄天數</div><div class="v" id="sDays">0 天</div></div>
+        <div class="stat-box"><div class="k">有紀錄筆數</div><div class="v" id="sDays">0 筆</div></div>
         <div class="stat-box"><div class="k">日均 Total</div><div class="v" id="sAvgTotal">0</div></div>
         <div class="stat-box"><div class="k">日均營業額</div><div class="v" id="sAvgRev">0</div></div>
       </div>
     </section>
   </div>
 
-  <!-- 下方：明細表格（點擊任一列可直接編輯） -->
+  <!-- 下方：明細表格 -->
   <section class="card">
     <h2 class="card-title">
-      <span>📋 區間明細（點擊任一列可快速載入編輯）</span>
+      <span>📋 區間明細（點擊任一列可自動切換分店並載入編輯）</span>
       <label style="display:flex; align-items:center; gap:6px; font-size:14px; cursor:pointer;">
         <input type="checkbox" id="showEmptyChk" style="width:auto;" onchange="renderSummaryAndTable()" />
         顯示未填寫空白日
@@ -220,6 +261,7 @@
       <table>
         <thead>
           <tr>
+            <th>分店</th>
             <th>日期</th>
             <th>星期</th>
             <th>營業額</th>
@@ -231,7 +273,7 @@
           </tr>
         </thead>
         <tbody id="tableBody">
-          <tr><td colspan="8" style="text-align:center; padding:24px; color:var(--muted);">資料載入中...</td></tr>
+          <tr><td colspan="9" style="text-align:center; padding:24px; color:var(--muted);">資料載入中...</td></tr>
         </tbody>
       </table>
     </div>
@@ -241,22 +283,27 @@
 <div id="toast" class="toast"></div>
 
 <script>
-  // ⚠️ 請將下方引號內的網址換成你在 Google Apps Script 部署後得到的 /exec 網址
+  // ⚠️ 請務必將下方網址換成你自己的 Google Apps Script /exec 網址
   const API_URL = "https://script.google.com/macros/s/AKfycbx3Zx8q18laPjcPCdTeWCVsm6mzRoWZAlG0OXGuMHvbEzJN8nTePW08AfUTv-yyHMYP/exec";
 
-  let allRecords = [];
-  let recordMap = {}; // key: "YYYY/MM/DD"
+  let storeData = {
+    NL: { label: "NL 分店", sheetName: "", records: [], map: {} },
+    SP: { label: "SP 分店", sheetName: "", records: [], map: {} }
+  };
+  let editStore = "NL";
+  let queryStore = "NL";
   let requirePin = false;
 
   const toInputDate = (s) => s ? s.replace(/\//g, "-") : "";
   const toSheetDate = (s) => s ? s.replace(/-/g, "/") : "";
 
+  function escapeHtml(str) {
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
   function getTodayInput() {
     const d = new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
-    return `${y}-${m}-${day}`;
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   }
 
   function showToast(msg, isOk = true) {
@@ -264,7 +311,7 @@
     el.textContent = msg;
     el.className = "toast " + (isOk ? "ok" : "err");
     clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => { el.className = "toast"; }, 3000);
+    window._toastTimer = setTimeout(() => { el.className = "toast"; }, 3500);
   }
 
   function fmtNum(n) {
@@ -273,41 +320,70 @@
     return Number.isInteger(num) ? num.toLocaleString() : num.toLocaleString(undefined, { maximumFractionDigits: 2 });
   }
 
+  function isFilledRecord(r) {
+    return r.revenue !== "" || r.r !== "" || r.d !== "" || r.v !== "" || r.note !== "";
+  }
+
   async function loadData() {
-    document.getElementById("statusText").textContent = "⏳ 同步最新資料中...";
+    document.getElementById("statusText").textContent = "⏳ 同步 NL / SP 雙店資料中...";
     try {
       const res = await fetch(API_URL, { method: "GET" });
       const data = await res.json();
       if (!data.success) throw new Error(data.error || "讀取失敗");
 
-      allRecords = data.records || [];
       requirePin = !!data.requirePin;
       document.getElementById("pinWrapper").style.display = requirePin ? "flex" : "none";
 
-      recordMap = {};
-      allRecords.forEach(r => { recordMap[r.date] = r; });
+      ["NL", "SP"].forEach(id => {
+        const s = (data.stores && data.stores[id]) ? data.stores[id] : { label: id + " 分店", sheetName: "", records: [] };
+        const map = {};
+        (s.records || []).forEach(r => { map[r.date] = r; });
+        storeData[id] = { label: s.label, sheetName: s.sheetName, records: s.records || [], map };
+      });
 
-      document.getElementById("statusText").textContent = `✅ 已連線（共 ${allRecords.length} 天資料，最後同步：${new Date().toLocaleTimeString()}）`;
+      document.getElementById("statusText").innerHTML =
+        `✅ 已連線｜<b>NL</b>（分頁：${escapeHtml(storeData.NL.sheetName)}，${storeData.NL.records.length}天）｜<b>SP</b>（分頁：${escapeHtml(storeData.SP.sheetName)}，${storeData.SP.records.length}天）｜更新：${new Date().toLocaleTimeString()}`;
+
       onDateChange();
       renderSummaryAndTable();
     } catch (err) {
       document.getElementById("statusText").textContent = "❌ 連線失敗：" + err.message;
-      showToast("讀取失敗，請確認 API_URL 是否正確", false);
+      showToast("讀取失敗：" + err.message, false);
     }
+  }
+
+  function setEditStore(id) {
+    editStore = id;
+    document.getElementById("editTabNL").className = "store-tab" + (id === "NL" ? " active-nl" : "");
+    document.getElementById("editTabSP").className = "store-tab" + (id === "SP" ? " active-sp" : "");
+    document.getElementById("previewBox").className = "preview-box " + (id === "NL" ? "nl" : "sp");
+    const saveBtn = document.getElementById("saveBtn");
+    saveBtn.className = "btn " + (id === "NL" ? "btn-nl" : "btn-sp");
+    saveBtn.textContent = `💾 儲存至【${id} 分店】`;
+    onDateChange();
+  }
+
+  function setQueryStore(id) {
+    queryStore = id;
+    document.getElementById("qTabNL").className = "store-tab" + (id === "NL" ? " active-nl" : "");
+    document.getElementById("qTabSP").className = "store-tab" + (id === "SP" ? " active-sp" : "");
+    document.getElementById("qTabALL").className = "store-tab" + (id === "ALL" ? " active-all" : "");
+    document.getElementById("sTotalBox").className = "stat-box " + (id === "NL" ? "highlight-nl" : id === "SP" ? "highlight-sp" : "highlight-all");
+    renderSummaryAndTable();
   }
 
   function onDateChange() {
     const sheetDate = toSheetDate(document.getElementById("fDate").value);
-    const rec = recordMap[sheetDate];
+    const rec = storeData[editStore].map[sheetDate];
     if (rec) {
-      document.getElementById("dayLabel").textContent = rec.day || "";
+      document.getElementById("dayLabel").textContent = `${editStore}｜${rec.day || ""}`;
       document.getElementById("fRevenue").value = rec.revenue;
       document.getElementById("fR").value = rec.r;
       document.getElementById("fD").value = rec.d;
       document.getElementById("fV").value = rec.v;
       document.getElementById("fNote").value = rec.note || "";
     } else {
-      document.getElementById("dayLabel").textContent = "（表內無此日期）";
+      document.getElementById("dayLabel").textContent = `${editStore}｜（此日無預建列）`;
       document.getElementById("fRevenue").value = "";
       document.getElementById("fR").value = "";
       document.getElementById("fD").value = "";
@@ -322,10 +398,7 @@
     const cur = document.getElementById("fDate").value || getTodayInput();
     const [y, m, d] = cur.split("-").map(Number);
     const dt = new Date(y, m - 1, d + delta);
-    const ny = dt.getFullYear();
-    const nm = String(dt.getMonth() + 1).padStart(2, "0");
-    const nd = String(dt.getDate()).padStart(2, "0");
-    document.getElementById("fDate").value = `${ny}-${nm}-${nd}`;
+    document.getElementById("fDate").value = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
     onDateChange();
   }
 
@@ -345,11 +418,13 @@
     const dateVal = toSheetDate(document.getElementById("fDate").value);
     if (!dateVal) return showToast("請先選擇日期", false);
 
+    const targetStore = editStore;
     const btn = document.getElementById("saveBtn");
     btn.disabled = true;
-    btn.textContent = "⏳ 儲存中...";
+    btn.textContent = `⏳ 正在儲存至 ${targetStore} 分店...`;
 
     const payload = {
+      store: targetStore,
       date: dateVal,
       revenue: document.getElementById("fRevenue").value,
       r: document.getElementById("fR").value,
@@ -360,7 +435,6 @@
     };
 
     try {
-      // 使用 text/plain 送出可避免跨網域 CORS preflight 問題
       const res = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -369,23 +443,29 @@
       const data = await res.json();
       if (!data.success) throw new Error(data.error || "儲存失敗");
 
-      // 更新本地快取並重繪
-      recordMap[data.record.date] = data.record;
-      const idx = allRecords.findIndex(x => x.date === data.record.date);
-      if (idx >= 0) allRecords[idx] = data.record;
+      storeData[targetStore].map[data.record.date] = data.record;
+      const idx = storeData[targetStore].records.findIndex(x => x.date === data.record.date);
+      if (idx >= 0) storeData[targetStore].records[idx] = data.record;
 
       renderSummaryAndTable();
-      showToast(`✅ ${data.record.date} 已成功儲存！`, true);
+      showToast(`✅ 【${targetStore} 分店】${data.record.date} 已成功儲存！`, true);
     } catch (err) {
       showToast("❌ " + err.message, false);
     } finally {
       btn.disabled = false;
-      btn.textContent = "💾 儲存至 Google Sheet";
+      btn.textContent = `💾 儲存至【${editStore} 分店】`;
     }
   }
 
-  function isFilledRecord(r) {
-    return r.revenue !== "" || r.r !== "" || r.d !== "" || r.v !== "" || r.note !== "";
+  function getActiveRecords() {
+    if (queryStore === "NL") return storeData.NL.records.map(r => ({ ...r, store: "NL" }));
+    if (queryStore === "SP") return storeData.SP.records.map(r => ({ ...r, store: "SP" }));
+    const combined = [
+      ...storeData.NL.records.map(r => ({ ...r, store: "NL" })),
+      ...storeData.SP.records.map(r => ({ ...r, store: "SP" }))
+    ];
+    combined.sort((a, b) => a.date.localeCompare(b.date) || a.store.localeCompare(b.store));
+    return combined;
   }
 
   function setPresetDays(days) {
@@ -408,10 +488,11 @@
   }
 
   function setPresetAll() {
-    const filled = allRecords.filter(isFilledRecord);
+    const filled = getActiveRecords().filter(isFilledRecord);
     if (!filled.length) return;
-    document.getElementById("qStart").value = toInputDate(filled[0].date);
-    document.getElementById("qEnd").value = toInputDate(filled[filled.length - 1].date);
+    const dates = filled.map(r => r.date).sort();
+    document.getElementById("qStart").value = toInputDate(dates[0]);
+    document.getElementById("qEnd").value = toInputDate(dates[dates.length - 1]);
     renderSummaryAndTable();
   }
 
@@ -420,46 +501,49 @@
     const eDate = toSheetDate(document.getElementById("qEnd").value) || "9999/99/99";
     const showEmpty = document.getElementById("showEmptyChk").checked;
 
-    const inRange = allRecords.filter(r => r.date >= sDate && r.date <= eDate);
+    const inRange = getActiveRecords().filter(r => r.date >= sDate && r.date <= eDate);
     const filledInRange = inRange.filter(isFilledRecord);
 
     let sumRev = 0, sumR = 0, sumD = 0, sumV = 0, sumTotal = 0;
+    const uniqueDays = new Set();
     filledInRange.forEach(r => {
       sumRev += Number(r.revenue) || 0;
       sumR += Number(r.r) || 0;
       sumD += Number(r.d) || 0;
       sumV += Number(r.v) || 0;
       sumTotal += Number(r.total) || 0;
+      uniqueDays.add(r.date);
     });
 
-    const cnt = filledInRange.length;
+    const dayCnt = uniqueDays.size;
     document.getElementById("sTotal").textContent = fmtNum(sumTotal);
     document.getElementById("sRev").textContent = fmtNum(sumRev);
     document.getElementById("sR").textContent = fmtNum(sumR);
     document.getElementById("sD").textContent = fmtNum(sumD);
     document.getElementById("sV").textContent = fmtNum(sumV);
-    document.getElementById("sDays").textContent = `${cnt} 天`;
-    document.getElementById("sAvgTotal").textContent = cnt ? fmtNum(Math.round(sumTotal / cnt)) : 0;
-    document.getElementById("sAvgRev").textContent = cnt ? fmtNum(Math.round(sumRev / cnt)) : 0;
+    document.getElementById("sDays").textContent = `${filledInRange.length} 筆 (${dayCnt}天)`;
+    document.getElementById("sAvgTotal").textContent = dayCnt ? fmtNum(Math.round(sumTotal / dayCnt)) : 0;
+    document.getElementById("sAvgRev").textContent = dayCnt ? fmtNum(Math.round(sumRev / dayCnt)) : 0;
 
     const listToShow = (showEmpty ? inRange : filledInRange).slice().reverse();
     const tbody = document.getElementById("tableBody");
 
     if (!listToShow.length) {
-      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:24px; color:var(--muted);">此區間內沒有符合的資料</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:24px; color:var(--muted);">此區間內沒有符合的資料</td></tr>`;
       return;
     }
 
     tbody.innerHTML = listToShow.map(r => `
-      <tr data-date="${r.date}" onclick="pickRow('${r.date}')">
+      <tr data-store="${r.store}" data-date="${r.date}" onclick="pickRow('${r.store}', '${r.date}')">
+        <td><span class="store-pill ${r.store === 'NL' ? 'pill-nl' : 'pill-sp'}">${r.store}</span></td>
         <td><strong>${r.date}</strong></td>
-        <td>${r.day}</td>
+        <td>${escapeHtml(r.day)}</td>
         <td>${r.revenue === "" ? '<span class="badge-empty">-</span>' : fmtNum(r.revenue)}</td>
         <td>${r.r === "" ? '<span class="badge-empty">-</span>' : fmtNum(r.r)}</td>
         <td>${r.d === "" ? '<span class="badge-empty">-</span>' : fmtNum(r.d)}</td>
         <td>${r.v === "" ? '<span class="badge-empty">-</span>' : fmtNum(r.v)}</td>
         <td><strong>${fmtNum(r.total)}</strong></td>
-        <td>${r.note ? r.note.replace(/</g, "&lt;") : ""}</td>
+        <td>${r.note ? escapeHtml(r.note) : ""}</td>
       </tr>
     `).join("");
 
@@ -469,17 +553,16 @@
   function highlightActiveRow() {
     const activeDate = toSheetDate(document.getElementById("fDate").value);
     document.querySelectorAll("#tableBody tr").forEach(tr => {
-      tr.classList.toggle("active-row", tr.dataset.date === activeDate);
+      tr.classList.toggle("active-row", tr.dataset.date === activeDate && tr.dataset.store === editStore);
     });
   }
 
-  function pickRow(dateStr) {
+  function pickRow(storeId, dateStr) {
     document.getElementById("fDate").value = toInputDate(dateStr);
-    onDateChange();
+    setEditStore(storeId);
     document.getElementById("editorCard").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  // 初始化預設日期為今天，查詢區間為近 14 天
   window.addEventListener("DOMContentLoaded", () => {
     document.getElementById("fDate").value = getTodayInput();
     setPresetDays(14);
