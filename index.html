@@ -1,419 +1,490 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-TW">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>禮券進出貨登記</title>
-<style>
-:root{--bg:#f7f6f2;--card:#fff;--tx:#1d1d1b;--mu:#6b6b66;--bd:#dcdad2;--ac:#0f6e56;--ac2:#e1f5ee;--rd:#b3261e;--wb:#faeeda;--wt:#633806;--wd:#ef9f27;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1a18;--card:#262624;--tx:#eeede8;--mu:#9a9990;--bd:#3d3d3a;--ac:#5dcaa5;--ac2:#04342c;--rd:#f09595;--wb:#412402;--wt:#fac775;--wd:#ba7517}}
-:root[data-theme="dark"]{--bg:#1a1a18;--card:#262624;--tx:#eeede8;--mu:#9a9990;--bd:#3d3d3a;--ac:#5dcaa5;--ac2:#04342c;--rd:#f09595;--wb:#412402;--wt:#fac775;--wd:#ba7517}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
-main{max-width:900px;margin:0 auto;padding:16px}
-h1{font-size:20px;margin:0 0 12px}
-nav{display:flex;gap:6px;margin-bottom:14px}
-nav button{flex:1;padding:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;font:inherit;cursor:pointer}
-nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:14px}
-.row{display:flex;flex-wrap:wrap;gap:10px}
-label,.ddl{display:flex;flex-direction:column;font-size:13px;color:var(--mu);gap:3px;flex:1;min-width:120px}
-input,select{padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit;font-size:16px}
-.go{margin-top:12px;padding:10px 18px;border:0;border-radius:8px;background:var(--ac);color:#fff;font:inherit;cursor:pointer}
-.msg{margin-top:8px;font-size:13px}.err{color:var(--rd)}.ok{color:var(--ac)}
-.tw{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
-th{color:var(--mu);font-weight:500;white-space:nowrap}
-.del{border:1px solid var(--rd);background:transparent;color:var(--rd);border-radius:6px;padding:8px 12px;min-height:40px;cursor:pointer;font:inherit}
-.tag{display:inline-block;background:var(--ac2);color:var(--ac);border-radius:4px;padding:0 6px;margin:1px;font-size:13px}
-.sold{background:transparent;color:var(--mu);text-decoration:line-through}
-.mu{color:var(--mu);font-size:13px}
-.banner{background:var(--wb);color:var(--wt);border:1px solid var(--wd);border-radius:8px;padding:10px 12px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.banner[hidden]{display:none}
-.banner span{flex:1;min-width:180px}
-.banner button{padding:6px 12px;border:1px solid var(--wd);border-radius:6px;background:transparent;color:var(--wt);font:inherit;cursor:pointer}
-.sm{padding:8px 14px;min-height:40px;margin:6px 6px 0 0;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
-.ddw{position:relative;display:flex}
-.ddw input{flex:1;min-width:0;border-radius:6px 0 0 6px}
-.ddb{border:1px solid var(--bd);border-left:0;border-radius:0 6px 6px 0;background:var(--card);color:var(--tx);padding:0 14px;min-height:40px;font-size:14px;cursor:pointer}
-.ddm{position:absolute;top:100%;left:0;right:0;z-index:20;background:var(--card);border:1px solid var(--bd);border-radius:6px;margin-top:2px;max-height:240px;overflow:auto}
-.ddi{display:block;width:100%;text-align:left;padding:10px 12px;border:0;background:transparent;color:var(--tx);font:inherit;min-height:44px;cursor:pointer}
-.ddi+.ddi{border-top:1px solid var(--bd)}
-.act{display:flex;gap:6px;flex-wrap:wrap}
-.act .sm,.act .del{margin:0}
-.ci{width:100%;min-width:90px;padding:6px}
-.rng{display:flex;align-items:center;gap:4px;min-width:190px}
-.rng .ci{min-width:80px}
-.tot td{background:var(--ac2);color:var(--ac)}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>NL / SP 營業額記錄與查詢</title>
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --accent-bg: #eff6ff;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      padding-bottom: 60px;
+    }
+    .container { max-width: 1024px; margin: 0 auto; display: grid; gap: 16px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      background: var(--card); padding: 16px 20px; border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    header h1 { margin: 0; font-size: 20px; font-weight: 700; }
+    .status-bar { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+    .btn {
+      border: none; border-radius: 12px; padding: 12px 18px; font-size: 16px; font-weight: 600;
+      cursor: pointer; transition: 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); padding: 8px 14px; font-size: 14px; }
+    .btn-chip { background: var(--accent-bg); color: var(--primary); padding: 8px 12px; font-size: 14px; border-radius: 10px; }
+    .card {
+      background: var(--card); border-radius: 16px; padding: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .card-title { font-size: 17px; font-weight: 700; margin: 0 0 14px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: 13px; font-weight: 600; color: var(--muted); }
+    input, select {
+      width: 100%; padding: 12px; border: 1.5px solid var(--border); border-radius: 12px;
+      font-size: 16px; /* 16px 可防止 iPad Safari 自動縮放 */
+      background: #fff; color: var(--text); outline: none;
+    }
+    input:focus { border-color: var(--primary); }
+    .date-nav { display: flex; gap: 8px; align-items: center; }
+    .date-nav input { flex: 1; }
+    .preview-box {
+      background: var(--accent-bg); border-radius: 12px; padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; margin-top: 14px;
+    }
+    .preview-box span { font-size: 14px; color: var(--muted); font-weight: 600; }
+    .preview-box strong { font-size: 24px; color: var(--primary); }
+    .quick-notes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      padding: 12px 22px; border-radius: 99px; color: #fff; font-weight: 600; font-size: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.18); z-index: 999; display: none;
+    }
+    .toast.ok { background: var(--success); display: block; }
+    .toast.err { background: var(--danger); display: block; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; margin-top: 14px; }
+    .stat-box { background: var(--bg); padding: 12px; border-radius: 12px; }
+    .stat-box .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .stat-box .v { font-size: 20px; font-weight: 700; margin-top: 4px; }
+    .stat-box.highlight { background: var(--accent-bg); }
+    .stat-box.highlight .v { color: var(--primary); }
+    .range-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+    .range-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .table-wrap { overflow-x: auto; margin-top: 14px; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 640px; }
+    th, td { padding: 12px 10px; text-align: right; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child, th:nth-child(2), td:nth-child(2), th:last-child, td:last-child { text-align: left; }
+    th { font-size: 13px; color: var(--muted); background: #f8fafc; position: sticky; top: 0; }
+    tbody tr { cursor: pointer; transition: background 0.1s; }
+    tbody tr:hover { background: #f1f5f9; }
+    tbody tr.active-row { background: var(--accent-bg); }
+    .badge-empty { color: #cbd5e1; }
+    @media (min-width: 860px) {
+      .top-split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+    }
+  </style>
 </head>
 <body>
-<main>
-<h1>🎟️ 禮券進出貨登記</h1>
-<div id="warn" class="msg err"></div>
-<div id="bkBanner" class="banner" hidden></div>
-<nav><button data-t="in" class="on">進貨</button><button data-t="out">出貨</button><button data-t="q">查詢</button></nav>
 
-<section id="in">
-<div class="card"><div class="row">
-<label>進貨日期<input type="date" id="iDate"></label>
-<label>面額 (V)<input id="iDen" list="dens" inputmode="numeric" placeholder="例如 5"></label>
-<label>編號起<input id="iFrom" placeholder="001" inputmode="numeric" autocorrect="off" autocapitalize="none" spellcheck="false"></label>
-<label>編號迄<input id="iTo" placeholder="100" inputmode="numeric" autocorrect="off" autocapitalize="none" spellcheck="false"></label>
-<label>備註(選填)<input id="iNote"></label>
-</div><button class="go" id="iGo">登記進貨</button><div id="iMsg" class="msg"></div></div>
-<div class="card"><b>進貨紀錄</b><div class="tw" id="iList"></div></div>
-</section>
+<div class="container">
+  <header>
+    <div>
+      <h1>NL / SP 營業額管理</h1>
+      <div class="status-bar" id="statusText">正在連線 Google Sheet 資料庫...</div>
+    </div>
+    <button class="btn btn-outline" onclick="loadData()">🔄 重新同步</button>
+  </header>
 
-<section id="out" hidden>
-<div class="card"><div class="row">
-<label>賣出日期<input type="date" id="oDate"></label>
-<div class="ddl"><span>面額 (V)</span><div class="ddw"><input id="oDen" inputmode="numeric" placeholder="例如 5" autocomplete="off"><button type="button" class="ddb" id="oDenBtn" aria-label="選擇已進貨的面額">▼</button><div class="ddm" id="oDenMenu" hidden></div></div></div>
-<label style="flex:2">編號（可用範圍）<input id="oNums" placeholder="2550001-005 或 2550001-2550005" autocorrect="off" autocapitalize="none" spellcheck="false"></label>
-<label>Seller<input id="oSeller" placeholder="賣出人" autocorrect="off" autocapitalize="none" spellcheck="false"></label>
-<label>備註(選填)<input id="oNote"></label>
-</div><button class="go" id="oGo">登記賣出</button><div id="oMsg" class="msg"></div></div>
-<div class="card"><b>賣出紀錄</b><div class="tw" id="oList"></div></div>
-</section>
+  <div class="top-split">
+    <!-- 左側：輸入與編輯表單 -->
+    <section class="card" id="editorCard">
+      <h2 class="card-title">
+        <span>📝 輸入 / 編輯每日帳目</span>
+        <span id="dayLabel" style="font-size:14px; color:var(--primary);"></span>
+      </h2>
 
-<section id="q" hidden>
-<div class="card"><b>庫存總覽</b><div class="tw" id="sum"></div></div>
-<div class="card"><div class="row">
-<label>面額<select id="qDen"></select></label>
-<label>狀態<select id="qSt"><option value="">全部</option><option value="stock">庫存中</option><option value="sold">已賣出</option></select></label>
-<label style="flex:2">編號或日期搜尋<input id="qNo" placeholder="編號 015，或日期 2026-11-22、2026-11、11-22" autocorrect="off" autocapitalize="none" spellcheck="false"></label>
-</div><div class="tw" id="qList" style="margin-top:10px"></div></div>
-<div class="card"><b>資料備份</b>
-<div class="mu">資料存在這台裝置的瀏覽器中。換電腦或清除瀏覽資料前，請先匯出備份。</div>
-<div id="bkStat" class="msg"></div>
-<div id="bkPersist" class="mu"></div>
-<div id="bkUndoRow" class="mu" hidden></div>
-<div class="row" style="margin-top:8px"><label>本機標記（檔名開頭）<select id="bkTag"><option value="">請選擇</option><option value="NL">NL</option><option value="SP">SP</option></select></label>
-<label>備份提醒天數<input type="number" id="bkDays" min="1" max="365" inputmode="numeric"></label></div>
-<button class="go" id="bkOut">匯出備份</button>
-<button class="go" id="bkIn" style="background:var(--card);color:var(--tx);border:1px solid var(--bd)">匯入備份</button>
-<input type="file" id="bkFile" accept=".json,application/json" hidden>
-<div id="bkMsg" class="msg"></div></div>
-</section>
-<datalist id="dens"><option value="5"><option value="10"><option value="20"><option value="30"><option value="40"><option value="50"><option value="60"><option value="100"></datalist>
-</main>
+      <div class="grid-form">
+        <div class="field full">
+          <label>選擇日期（選擇後自動帶入原有資料）</label>
+          <div class="date-nav">
+            <button type="button" class="btn btn-outline" onclick="shiftDate(-1)">◀ 前一天</button>
+            <input type="date" id="fDate" onchange="onDateChange()" />
+            <button type="button" class="btn btn-outline" onclick="shiftDate(1)">後一天 ▶</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>營業額</label>
+          <input type="number" step="any" inputmode="decimal" id="fRevenue" placeholder="0" oninput="updatePreview()" />
+        </div>
+        <div class="field">
+          <label>R</label>
+          <input type="number" step="any" inputmode="decimal" id="fR" placeholder="空白" oninput="updatePreview()" />
+        </div>
+        <div class="field">
+          <label>D</label>
+          <input type="number" step="any" inputmode="decimal" id="fD" placeholder="空白" oninput="updatePreview()" />
+        </div>
+        <div class="field">
+          <label>V</label>
+          <input type="number" step="any" inputmode="decimal" id="fV" placeholder="空白" oninput="updatePreview()" />
+        </div>
+
+        <div class="field full">
+          <label>備註</label>
+          <input type="text" id="fNote" placeholder="例如：30 tiger bar、close..." />
+          <div class="quick-notes">
+            <button type="button" class="btn btn-chip" onclick="setNote('30 tiger bar')">+ 30 tiger bar</button>
+            <button type="button" class="btn btn-chip" onclick="setNote('25 tiger bar')">+ 25 tiger bar</button>
+            <button type="button" class="btn btn-chip" onclick="setNote('close')">+ close</button>
+            <button type="button" class="btn btn-chip" onclick="setNote('')">清除備註</button>
+          </div>
+        </div>
+
+        <div class="field full" id="pinWrapper" style="display:none;">
+          <label>編輯通行碼 (PIN)</label>
+          <input type="password" inputmode="numeric" id="fPin" placeholder="請輸入通行碼" />
+        </div>
+      </div>
+
+      <div class="preview-box">
+        <span>預覽當日 Total</span>
+        <strong id="previewTotal">0</strong>
+      </div>
+
+      <div style="margin-top:14px; display:flex; gap:10px;">
+        <button class="btn btn-primary" style="flex:1;" id="saveBtn" onclick="saveRecord()">💾 儲存至 Google Sheet</button>
+      </div>
+    </section>
+
+    <!-- 右側：自訂天數總結查詢 -->
+    <section class="card">
+      <h2 class="card-title">📊 自訂天數總結查詢</h2>
+      <div class="range-controls">
+        <div class="field" style="flex:1; min-width:130px;">
+          <label>開始日期</label>
+          <input type="date" id="qStart" onchange="renderSummaryAndTable()" />
+        </div>
+        <div class="field" style="flex:1; min-width:130px;">
+          <label>結束日期</label>
+          <input type="date" id="qEnd" onchange="renderSummaryAndTable()" />
+        </div>
+      </div>
+
+      <div class="range-presets">
+        <button type="button" class="btn btn-chip" onclick="setPresetDays(7)">近 7 天</button>
+        <button type="button" class="btn btn-chip" onclick="setPresetDays(14)">近 14 天</button>
+        <button type="button" class="btn btn-chip" onclick="setPresetMonth(0)">本月</button>
+        <button type="button" class="btn btn-chip" onclick="setPresetMonth(-1)">上個月</button>
+        <button type="button" class="btn btn-chip" onclick="setPresetAll()">全部有資料</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box highlight"><div class="k">區間總 Total</div><div class="v" id="sTotal">0</div></div>
+        <div class="stat-box"><div class="k">總營業額</div><div class="v" id="sRev">0</div></div>
+        <div class="stat-box"><div class="k">總 R</div><div class="v" id="sR">0</div></div>
+        <div class="stat-box"><div class="k">總 D</div><div class="v" id="sD">0</div></div>
+        <div class="stat-box"><div class="k">總 V</div><div class="v" id="sV">0</div></div>
+        <div class="stat-box"><div class="k">有紀錄天數</div><div class="v" id="sDays">0 天</div></div>
+        <div class="stat-box"><div class="k">日均 Total</div><div class="v" id="sAvgTotal">0</div></div>
+        <div class="stat-box"><div class="k">日均營業額</div><div class="v" id="sAvgRev">0</div></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 下方：明細表格（點擊任一列可直接編輯） -->
+  <section class="card">
+    <h2 class="card-title">
+      <span>📋 區間明細（點擊任一列可快速載入編輯）</span>
+      <label style="display:flex; align-items:center; gap:6px; font-size:14px; cursor:pointer;">
+        <input type="checkbox" id="showEmptyChk" style="width:auto;" onchange="renderSummaryAndTable()" />
+        顯示未填寫空白日
+      </label>
+    </h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>日期</th>
+            <th>星期</th>
+            <th>營業額</th>
+            <th>R</th>
+            <th>D</th>
+            <th>V</th>
+            <th>Total</th>
+            <th>備註</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <tr><td colspan="8" style="text-align:center; padding:24px; color:var(--muted);">資料載入中...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<div id="toast" class="toast"></div>
+
 <script>
-var $=function(i){return document.getElementById(i)};
-var ins=[],outs=[],KEY="voucher_records_v1";
-function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
-function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||"{}");ins=d.ins||[];outs=d.outs||[]}catch(e){}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({ins:ins,outs:outs}));$("warn").textContent="";return true}catch(e){$("warn").textContent="無法儲存到瀏覽器（可能是無痕模式或空間已滿），請先匯出備份。";return false}}
-var today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
-$("iDate").value=today;$("oDate").value=today;
-function pad(s,w){s=String(s).trim();return s.length>=w?s:("000000"+s).slice(-w)}
-function parseNums(txt){
-  var out=[],toks=txt.split(/[,，、\s]+/).filter(Boolean);
-  for(var k=0;k<toks.length;k++){
-    var m=toks[k].match(/^(\d+)[-~～–—](\d+)$/);
-    if(m){var w=Math.max(3,m[1].length),a=+m[1],e=m[2];
-      if(e.length<m[1].length)e=m[1].slice(0,m[1].length-e.length)+e;
-      var b=+e;if(b<a||b-a>2000)return null;
-      for(var n=a;n<=b;n++)out.push(pad(n,w))}
-    else if(/^\d+$/.test(toks[k]))out.push(pad(toks[k],3));
-    else return null;
+  // ⚠️ 請將下方引號內的網址換成你在 Google Apps Script 部署後得到的 /exec 網址
+  const API_URL = "https://script.google.com/macros/s/AKfycbx3Zx8q18laPjcPCdTeWCVsm6mzRoWZAlG0OXGuMHvbEzJN8nTePW08AfUTv-yyHMYP/exec";
+
+  let allRecords = [];
+  let recordMap = {}; // key: "YYYY/MM/DD"
+  let requirePin = false;
+
+  const toInputDate = (s) => s ? s.replace(/\//g, "-") : "";
+  const toSheetDate = (s) => s ? s.replace(/-/g, "/") : "";
+
+  function getTodayInput() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
   }
-  return out;
-}
-function key(d,n){return d+"|"+n}
-function build(exIn,exOut){
-  var stock={},sold={},rec={};
-  ins.forEach(function(r){if(r.id===exIn)return;var a=+r.from,b=+r.to,w=Math.max(3,String(r.from).length);for(var n=a;n<=b;n++)stock[key(r.denom,pad(n,w))]={date:r.date,denom:r.denom,no:pad(n,w)}});
-  outs.forEach(function(r){if(r.id===exOut)return;(r.nums||[]).forEach(function(n){sold[key(r.denom,n)]=r.date;rec[key(r.denom,n)]=r})});
-  return{stock:stock,sold:sold,rec:rec};
-}
-function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function fmtNums(a){
-  if(!a.length)return"";var s=a.slice().sort(),out=[],st=s[0],pv=s[0];
-  for(var i=1;i<=s.length;i++){var c=s[i];if(c!==undefined&&+c===+pv+1){pv=c;continue}out.push(st===pv?st:st+"–"+pv);st=c;pv=c}
-  return out.join("、");
-}
-var showAll=false;
-function dstr(off){var d=new Date();d.setDate(d.getDate()-off);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
-function excluded(r){var n=String(r.note||"").toLowerCase();return n.indexOf("change")>=0||n.indexOf("找")>=0||n.indexOf("作廢")>=0||n.indexOf("送")>=0||n.indexOf("贈")>=0}
-function outHtml(){
-  var cut=dstr(2),all=outs.slice().sort(function(x,y){return y.date.localeCompare(x.date)||y.ts-x.ts}),
-      list=showAll?all:all.filter(function(r){return r.date>=cut}),hidden=all.length-list.length,rows="",cur=null,tot=0,qty=0;
-  function flush(){if(cur!==null)rows+='<tr class="tot"><td colspan="8"><b>'+esc(cur)+' Total：'+tot.toLocaleString()+'</b>　（計入 '+qty+' 張）</td></tr>'}
-  list.forEach(function(r){
-    if(r.date!==cur){flush();cur=r.date;tot=0;qty=0}
-    var n=r.nums.length,amt=(+r.denom)*n,ex=excluded(r);
-    if(!ex){tot+=amt;qty+=n}
-    if(editing&&editing.type==="out"&&editing.id===r.id){
-      rows+='<tr><td>'+inp("date","date")+'</td><td>'+inp("den","",NUM)+'</td><td>'+inp("nums","",NOFIX+' style="min-width:200px"')+'</td><td>—</td><td>—</td><td>'+inp("seller","",NOFIX)+'</td><td>'+inp("note")+'</td><td>'+actCell("out",r.id)+'</td></tr>';
+
+  function showToast(msg, isOk = true) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.className = "toast " + (isOk ? "ok" : "err");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => { el.className = "toast"; }, 3000);
+  }
+
+  function fmtNum(n) {
+    if (n === "" || n === null || n === undefined) return "";
+    const num = Number(n);
+    return Number.isInteger(num) ? num.toLocaleString() : num.toLocaleString(undefined, { maximumFractionDigits: 2 });
+  }
+
+  async function loadData() {
+    document.getElementById("statusText").textContent = "⏳ 同步最新資料中...";
+    try {
+      const res = await fetch(API_URL, { method: "GET" });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error || "讀取失敗");
+
+      allRecords = data.records || [];
+      requirePin = !!data.requirePin;
+      document.getElementById("pinWrapper").style.display = requirePin ? "flex" : "none";
+
+      recordMap = {};
+      allRecords.forEach(r => { recordMap[r.date] = r; });
+
+      document.getElementById("statusText").textContent = `✅ 已連線（共 ${allRecords.length} 天資料，最後同步：${new Date().toLocaleTimeString()}）`;
+      onDateChange();
+      renderSummaryAndTable();
+    } catch (err) {
+      document.getElementById("statusText").textContent = "❌ 連線失敗：" + err.message;
+      showToast("讀取失敗，請確認 API_URL 是否正確", false);
+    }
+  }
+
+  function onDateChange() {
+    const sheetDate = toSheetDate(document.getElementById("fDate").value);
+    const rec = recordMap[sheetDate];
+    if (rec) {
+      document.getElementById("dayLabel").textContent = rec.day || "";
+      document.getElementById("fRevenue").value = rec.revenue;
+      document.getElementById("fR").value = rec.r;
+      document.getElementById("fD").value = rec.d;
+      document.getElementById("fV").value = rec.v;
+      document.getElementById("fNote").value = rec.note || "";
+    } else {
+      document.getElementById("dayLabel").textContent = "（表內無此日期）";
+      document.getElementById("fRevenue").value = "";
+      document.getElementById("fR").value = "";
+      document.getElementById("fD").value = "";
+      document.getElementById("fV").value = "";
+      document.getElementById("fNote").value = "";
+    }
+    updatePreview();
+    highlightActiveRow();
+  }
+
+  function shiftDate(delta) {
+    const cur = document.getElementById("fDate").value || getTodayInput();
+    const [y, m, d] = cur.split("-").map(Number);
+    const dt = new Date(y, m - 1, d + delta);
+    const ny = dt.getFullYear();
+    const nm = String(dt.getMonth() + 1).padStart(2, "0");
+    const nd = String(dt.getDate()).padStart(2, "0");
+    document.getElementById("fDate").value = `${ny}-${nm}-${nd}`;
+    onDateChange();
+  }
+
+  function setNote(txt) {
+    document.getElementById("fNote").value = txt;
+  }
+
+  function updatePreview() {
+    const sum = (Number(document.getElementById("fRevenue").value) || 0)
+              + (Number(document.getElementById("fR").value) || 0)
+              + (Number(document.getElementById("fD").value) || 0)
+              + (Number(document.getElementById("fV").value) || 0);
+    document.getElementById("previewTotal").textContent = fmtNum(sum);
+  }
+
+  async function saveRecord() {
+    const dateVal = toSheetDate(document.getElementById("fDate").value);
+    if (!dateVal) return showToast("請先選擇日期", false);
+
+    const btn = document.getElementById("saveBtn");
+    btn.disabled = true;
+    btn.textContent = "⏳ 儲存中...";
+
+    const payload = {
+      date: dateVal,
+      revenue: document.getElementById("fRevenue").value,
+      r: document.getElementById("fR").value,
+      d: document.getElementById("fD").value,
+      v: document.getElementById("fV").value,
+      note: document.getElementById("fNote").value.trim(),
+      pin: document.getElementById("fPin").value
+    };
+
+    try {
+      // 使用 text/plain 送出可避免跨網域 CORS preflight 問題
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error || "儲存失敗");
+
+      // 更新本地快取並重繪
+      recordMap[data.record.date] = data.record;
+      const idx = allRecords.findIndex(x => x.date === data.record.date);
+      if (idx >= 0) allRecords[idx] = data.record;
+
+      renderSummaryAndTable();
+      showToast(`✅ ${data.record.date} 已成功儲存！`, true);
+    } catch (err) {
+      showToast("❌ " + err.message, false);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "💾 儲存至 Google Sheet";
+    }
+  }
+
+  function isFilledRecord(r) {
+    return r.revenue !== "" || r.r !== "" || r.d !== "" || r.v !== "" || r.note !== "";
+  }
+
+  function setPresetDays(days) {
+    const today = getTodayInput();
+    const [y, m, d] = today.split("-").map(Number);
+    const start = new Date(y, m - 1, d - (days - 1));
+    document.getElementById("qStart").value = `${start.getFullYear()}-${String(start.getMonth()+1).padStart(2,"0")}-${String(start.getDate()).padStart(2,"0")}`;
+    document.getElementById("qEnd").value = today;
+    renderSummaryAndTable();
+  }
+
+  function setPresetMonth(offset) {
+    const now = new Date();
+    const first = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+    const last = new Date(now.getFullYear(), now.getMonth() + offset + 1, 0);
+    const fmt = (dt) => `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;
+    document.getElementById("qStart").value = fmt(first);
+    document.getElementById("qEnd").value = fmt(last);
+    renderSummaryAndTable();
+  }
+
+  function setPresetAll() {
+    const filled = allRecords.filter(isFilledRecord);
+    if (!filled.length) return;
+    document.getElementById("qStart").value = toInputDate(filled[0].date);
+    document.getElementById("qEnd").value = toInputDate(filled[filled.length - 1].date);
+    renderSummaryAndTable();
+  }
+
+  function renderSummaryAndTable() {
+    const sDate = toSheetDate(document.getElementById("qStart").value) || "0000/00/00";
+    const eDate = toSheetDate(document.getElementById("qEnd").value) || "9999/99/99";
+    const showEmpty = document.getElementById("showEmptyChk").checked;
+
+    const inRange = allRecords.filter(r => r.date >= sDate && r.date <= eDate);
+    const filledInRange = inRange.filter(isFilledRecord);
+
+    let sumRev = 0, sumR = 0, sumD = 0, sumV = 0, sumTotal = 0;
+    filledInRange.forEach(r => {
+      sumRev += Number(r.revenue) || 0;
+      sumR += Number(r.r) || 0;
+      sumD += Number(r.d) || 0;
+      sumV += Number(r.v) || 0;
+      sumTotal += Number(r.total) || 0;
+    });
+
+    const cnt = filledInRange.length;
+    document.getElementById("sTotal").textContent = fmtNum(sumTotal);
+    document.getElementById("sRev").textContent = fmtNum(sumRev);
+    document.getElementById("sR").textContent = fmtNum(sumR);
+    document.getElementById("sD").textContent = fmtNum(sumD);
+    document.getElementById("sV").textContent = fmtNum(sumV);
+    document.getElementById("sDays").textContent = `${cnt} 天`;
+    document.getElementById("sAvgTotal").textContent = cnt ? fmtNum(Math.round(sumTotal / cnt)) : 0;
+    document.getElementById("sAvgRev").textContent = cnt ? fmtNum(Math.round(sumRev / cnt)) : 0;
+
+    const listToShow = (showEmpty ? inRange : filledInRange).slice().reverse();
+    const tbody = document.getElementById("tableBody");
+
+    if (!listToShow.length) {
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:24px; color:var(--muted);">此區間內沒有符合的資料</td></tr>`;
       return;
     }
-    rows+='<tr><td>'+esc(r.date)+'</td><td>'+esc(r.denom)+'V</td><td>'+esc(fmtNums(r.nums))+'</td><td>'+n+'</td><td>'+(ex?'<span class="mu">'+amt+'（不計入）</span>':amt)+'</td><td>'+esc(r.seller)+'</td><td>'+esc(r.note)+'</td><td>'+actCell("out",r.id)+'</td></tr>';
-  });
-  flush();
-  var h=list.length?'<table><tr><th>賣出日期</th><th>禮券</th><th>編號</th><th>張數</th><th>金額</th><th>Seller</th><th>備註</th><th></th></tr>'+rows+'</table>':'<div class="mu" style="padding:8px">'+(showAll?"尚無資料":"近三天沒有賣出紀錄")+'</div>';
-  return h+'<div class="mu" style="margin-top:8px">'+(showAll?"目前顯示全部紀錄":"只顯示近三天"+(hidden?"（另有 "+hidden+" 筆較早紀錄）":""))+' <button class="del" id="oAll" style="color:var(--ac);border-color:var(--ac)">'+(showAll?"只顯示近三天":"顯示全部")+'</button></div>';
-}
-function render(){
-  var b=build();
-  $("iList").innerHTML=tbl(["進貨日期","禮券","編號","張數","備註",""],ins.slice().sort(function(x,y){return y.date.localeCompare(x.date)||y.ts-x.ts}).map(function(r){
-    if(editing&&editing.type==="in"&&editing.id===r.id)return[inp("date","date"),inp("den","",NUM),'<div class="rng">'+inp("from","",NUM)+'–'+inp("to","",NUM)+'</div>',"—",inp("note"),actCell("in",r.id)];
-    return[esc(r.date),esc(r.denom)+"V",esc(r.from)+"–"+esc(r.to),+r.to-+r.from+1,esc(r.note),actCell("in",r.id)]}));
-  $("oList").innerHTML=outHtml();
-  var dens={};Object.keys(b.stock).forEach(function(k){var r=b.stock[k];dens[r.denom]=dens[r.denom]||{t:0,s:0};dens[r.denom].t++;if(b.sold[k])dens[r.denom].s++});
-  outs.forEach(function(r){r.nums.forEach(function(n){if(!b.stock[key(r.denom,n)]){dens[r.denom]=dens[r.denom]||{t:0,s:0}}})});
-  var dl=Object.keys(dens).sort(function(a,c){return a-c});
-  $("sum").innerHTML=tbl(["禮券","進貨總數","已賣出","庫存"],dl.map(function(d){var x=dens[d];return[d+"V",x.t,x.s,"<b>"+(x.t-x.s)+"</b>"]}));
-  var sel=$("qDen"),cur=sel.value;sel.innerHTML='<option value="">全部</option>'+dl.map(function(d){return'<option value="'+d+'">'+d+'V</option>'}).join("");sel.value=cur;
-  qrender(b);
-  bkStatus();
-}
-function hit(r,sd,q){
-  if(/^\d{1,4}[-\/.]\d{1,2}([-\/.]\d{1,2})?$/.test(q)){
-    var p=q.split(/[-\/.]/).map(function(x,i){return i===0&&x.length===4?x:pad(x,2)}).join("-");
-    return r.date.indexOf(p)>=0||(sd&&sd.indexOf(p)>=0);
-  }
-  return r.no.indexOf(q)>=0;
-}
-function qrender(b){
-  b=b||build();var d=$("qDen").value,st=$("qSt").value,no=$("qNo").value.trim(),rows=[];
-  Object.keys(b.stock).forEach(function(k){var r=b.stock[k],sd=b.sold[k];
-    if(d&&r.denom!==d)return;if(st==="stock"&&sd)return;if(st==="sold"&&!sd)return;if(no&&!hit(r,sd,no))return;
-    rows.push([+r.denom,r.no,[esc(r.denom)+"V",esc(r.no),esc(r.date),sd?esc(sd):'<span class="mu">—</span>',sd?"已賣出":'<span class="ok">庫存中</span>',sd?esc(b.rec[k].seller):"",sd?esc(b.rec[k].note):""]])});
-  rows.sort(function(a,c){return a[0]-c[0]||a[1].localeCompare(c[1])});
-  var more=rows.length>500;
-  $("qList").innerHTML=tbl(["禮券","編號","進貨日期","賣出日期","狀態","Seller","備註"],rows.slice(0,500).map(function(r){return r[2]}))+'<div class="mu">共 '+rows.length+' 張'+(more?'（僅顯示前 500，請縮小篩選）':'')+'</div>';
-}
-function tbl(h,rows){
-  if(!rows.length)return'<div class="mu" style="padding:8px">尚無資料</div>';
-  return"<table><tr>"+h.map(function(x){return"<th>"+x+"</th>"}).join("")+"</tr>"+rows.map(function(r){return"<tr>"+r.map(function(c){return"<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</table>";
-}
-function msg(id,t,bad){$(id).textContent=t;$(id).className="msg "+(bad?"err":"ok")}
-document.querySelector("nav").onclick=function(e){var t=e.target.dataset.t;if(!t)return;
-  ["in","out","q"].forEach(function(x){$(x).hidden=x!==t});
-  Array.prototype.forEach.call(document.querySelectorAll("nav button"),function(b){b.className=b.dataset.t===t?"on":""})};
-["qDen","qSt"].forEach(function(i){$(i).onchange=function(){qrender()}});$("qNo").oninput=function(){qrender()};
 
-$("iGo").onclick=function(){
-  var den=$("iDen").value.replace(/v/i,"").trim(),f=$("iFrom").value.trim(),t=$("iTo").value.trim();
-  if(!$("iDate").value||!/^\d+$/.test(den)||!/^\d+$/.test(f)||!/^\d+$/.test(t))return msg("iMsg","請填寫日期、面額與編號起迄（數字）",1);
-  if(t.length<f.length)t=f.slice(0,f.length-t.length)+t;
-  var w=Math.max(3,f.length);f=pad(f,w);t=pad(t,w);
-  if(+t<+f)return msg("iMsg","編號迄不可小於編號起",1);
-  var b=build();
-  for(var n=+f;n<=+t;n++){if(b.stock[key(den,pad(n,w))])return msg("iMsg",den+"V 編號 "+pad(n,w)+" 已進貨過，請檢查",1)}
-  ins.push({id:uid(),date:$("iDate").value,denom:den,from:f,to:t,note:$("iNote").value.trim(),ts:Date.now()});
-  if(!save()){ins.pop();return}
-  render();
-  try{
-    msg("iMsg","已登記："+den+"V "+f+"–"+t+"（"+(+t-+f+1)+" 張）");$("iFrom").value="";$("iTo").value="";$("iNote").value=""}
-  catch(e){}
-};
-$("oGo").onclick=function(){
-  var den=$("oDen").value.replace(/v/i,"").trim(),nums=parseNums($("oNums").value),seller=$("oSeller").value.trim();
-  if(!$("oDate").value||!/^\d+$/.test(den)||!nums||!nums.length)return msg("oMsg","請填寫日期、面額與正確的編號格式",1);
-  if(!seller)return msg("oMsg","請填寫 Seller",1);
-  var b=build(),seen={};
-  for(var i=0;i<nums.length;i++){var k=key(den,nums[i]);
-    if(seen[k])return msg("oMsg","編號 "+nums[i]+" 重複輸入",1);seen[k]=1;
-    if(!b.stock[k])return msg("oMsg",den+"V 編號 "+nums[i]+" 沒有進貨紀錄",1);
-    if(b.sold[k])return msg("oMsg",den+"V 編號 "+nums[i]+" 已在 "+b.sold[k]+" 賣出",1)}
-  outs.push({id:uid(),date:$("oDate").value,denom:den,nums:nums,seller:seller,note:$("oNote").value.trim(),ts:Date.now()});
-  if(!save()){outs.pop();return}
-  render();
-  try{
-    msg("oMsg","已登記賣出："+den+"V "+fmtNums(nums)+"（"+nums.length+" 張）");$("oNums").value="";$("oNote").value=""}
-  catch(e){}
-};
-var armed=null,armT=null;
-document.addEventListener("click",function(e){
-  if(!(e.target.closest&&e.target.closest(".ddw")))$("oDenMenu").hidden=true;
-  var di2=e.target.closest&&e.target.closest(".ddi");
-  if(di2){$("oDen").value=di2.dataset.den;$("oDenMenu").hidden=true;return}
-  if(e.target.id==="oDenBtn"){toggleDen();return}
-  if(e.target.id==="oAll"){showAll=!showAll;render();return}
-  if(e.target.id==="bkNow"){doExport();return}
-  if(e.target.id==="bkYes"){doImport();return}
-  if(e.target.id==="bkNo"){pending=null;msg("bkMsg","已取消匯入，目前資料沒有改變");return}
-  if(e.target.id==="bkUndo"){
-    if(!undoArmed){undoArmed=true;e.target.textContent="再按一次確定復原（匯入後新增的紀錄會消失）";clearTimeout(undoT);undoT=setTimeout(function(){undoArmed=false;undoRow()},5000);return}
-    undoArmed=false;clearTimeout(undoT);doUndo();return}
-  if(e.target.id==="bkClose"){dismissed=true;bkStatus();return}
-  var o=e.target.dataset||{};
-  if(o.open!==undefined){openKey=o.open||null;armed=null;render();return}
-  if(o.mod){startEdit(o.mod);return}
-  if(o.save){saveEdit();return}
-  if(o.cancel){cancelEdit();return}
-  var ds=e.target.dataset||{},di=ds.di,dO=ds.do,id=di||dO;
-  if(!id)return;
-  if(armed!==id){armed=id;e.target.textContent="再按一次確定刪除";clearTimeout(armT);armT=setTimeout(function(){armed=null;render()},4000);return}
-  armed=null;clearTimeout(armT);
-  openKey=null;if(editing&&editing.id===(di||dO)){editing=null;draft=null;editErr=""}
-  if(di){var r=ins.filter(function(x){return x.id===di})[0],b=build(),used=false;
-    for(var n=+r.from;n<=+r.to;n++)if(b.sold[key(r.denom,pad(n,Math.max(3,r.from.length)))])used=true;
-    if(used){render();return msg("iMsg","這批已有賣出紀錄，請先刪除相關的賣出紀錄",1)}
-    ins=ins.filter(function(x){return x.id!==di});save();render();msg("iMsg","已刪除進貨紀錄")}
-  else{outs=outs.filter(function(x){return x.id!==dO});save();render();msg("oMsg","已刪除賣出紀錄，編號已回到庫存")}
-});
-$("bkOut").onclick=doExport;
-$("bkIn").onclick=function(){$("bkFile").click()};
-$("bkFile").onchange=function(){
-  var f=this.files[0];if(!f)return;var r=new FileReader();
-  r.onload=function(){
-    try{
-      var d=JSON.parse(r.result);
-      if(!Array.isArray(d.ins)||!Array.isArray(d.outs))throw 0;
-      var bad=d.ins.filter(function(x){return !okIn(x)}).length+d.outs.filter(function(x){return !okOut(x)}).length;
-      if(bad)return msg("bkMsg","備份檔有 "+bad+" 筆紀錄格式不正確，已取消匯入，目前資料沒有改變",1);
-      pending={ins:d.ins.map(cleanIn),outs:d.outs.map(cleanOut)};
-      $("bkMsg").className="msg";
-      $("bkMsg").innerHTML="<div>備份檔含 "+cnt(pending)+"，將<b>取代</b>目前的 "+cnt({ins:ins,outs:outs})+"。</div><button class=\"sm\" id=\"bkYes\">確認匯入</button><button class=\"sm\" id=\"bkNo\">取消</button>";
-    }catch(e){msg("bkMsg","備份檔格式不正確",1)}
-  };
-  r.readAsText(f);this.value=""};
-function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}}
-function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-var dismissed=false;
-function getRemind(){var n=parseInt(lsGet("voucher_remind_days","30"),10);return n>0?n:30}
-function bkInfo(){var last=lsGet("voucher_last_backup","");if(!last)return{last:"",days:null};return{last:last,days:Math.round((Date.parse(dstr(0))-Date.parse(last))/86400000)}}
-function bkStatus(){
-  var i=bkInfo(),has=ins.length>0||outs.length>0,b=$("bkBanner");
-  $("bkStat").textContent=i.last?"上次備份："+i.last+"（"+i.days+" 天前）":"尚未備份過";
-  if(has&&(i.days===null||i.days>=getRemind())&&!dismissed){
-    b.innerHTML="<span>⚠️ "+(i.days===null?"這台裝置尚未備份":"已 "+i.days+" 天未備份")+"，請匯出備份。</span><button id=\"bkNow\">立即匯出</button><button id=\"bkClose\">關閉</button>";
-    b.hidden=false;
-  }else b.hidden=true;
-}
-function doExport(){
-  var tag=$("bkTag").value;
-  if(!tag){document.querySelector('nav button[data-t="q"]').click();msg("bkMsg","請先在「本機標記」選擇 NL 或 SP，再按匯出",1);return}
-  var d=dstr(0),name=tag+"-"+d+".json",
-      blob=new Blob([JSON.stringify({ins:ins,outs:outs},null,1)],{type:"application/json"}),a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
-  lsSet("voucher_last_backup",d);msg("bkMsg","已匯出 "+name);bkStatus();persistInit();
-}
-$("bkTag").value=lsGet("voucher_device_tag","");$("bkDays").value=getRemind();
-$("bkTag").onchange=function(){lsSet("voucher_device_tag",this.value)};
-$("bkDays").onchange=function(){var n=parseInt(this.value,10);if(!(n>0))n=30;this.value=n;lsSet("voucher_remind_days",String(n));bkStatus()};
-var pending=null,undoArmed=false,undoT=null;
-function okIn(r){return !!r&&typeof r.date==="string"&&/^\d+$/.test(String(r.denom))&&/^\d+$/.test(String(r.from))&&/^\d+$/.test(String(r.to))&&+r.to>=+r.from&&r.id!=null}
-function okOut(r){return !!r&&typeof r.date==="string"&&/^\d+$/.test(String(r.denom))&&Array.isArray(r.nums)&&r.nums.length>0&&r.nums.every(function(n){return /^\d+$/.test(String(n))})&&r.id!=null}
-function cleanIn(r){return{id:String(r.id),date:r.date,denom:String(r.denom),from:String(r.from),to:String(r.to),note:String(r.note||""),ts:+r.ts||0}}
-function cleanOut(r){return{id:String(r.id),date:r.date,denom:String(r.denom),nums:r.nums.map(String),seller:String(r.seller||""),note:String(r.note||""),ts:+r.ts||0}}
-function cnt(d){return d.ins.length+" 筆進貨、"+d.outs.length+" 筆出貨"}
-function doImport(){
-  if(!pending)return;
-  lsSet("voucher_pre_import",JSON.stringify({at:Date.now(),ins:ins,outs:outs}));
-  ins=pending.ins;outs=pending.outs;pending=null;save();render();undoRow();
-  msg("bkMsg","已匯入。匯入前的資料已另外保留，可用下方「復原」還原");
-}
-function undoRow(){
-  var el=$("bkUndoRow"),raw=lsGet("voucher_pre_import",""),d=null;
-  try{d=raw?JSON.parse(raw):null}catch(e){}
-  if(!d||!Array.isArray(d.ins)||!Array.isArray(d.outs)){el.hidden=true;return}
-  el.innerHTML="已保留匯入前的資料（"+new Date(d.at).toLocaleString("zh-TW")+"，含 "+cnt(d)+"）。<button class=\"sm\" id=\"bkUndo\">復原到匯入前</button>";
-  el.hidden=false;
-}
-function doUndo(){
-  try{
-    var d=JSON.parse(lsGet("voucher_pre_import",""));
-    ins=d.ins.map(cleanIn);outs=d.outs.map(cleanOut);
-    try{localStorage.removeItem("voucher_pre_import")}catch(e){}
-    save();render();undoRow();msg("bkMsg","已復原到匯入前的資料");
-  }catch(e){msg("bkMsg","沒有可復原的資料",1)}
-}
-function persistInit(){
-  var el=$("bkPersist");
-  function show(p){el.textContent=p===null?"瀏覽器資料保護：此瀏覽器不支援，請務必定期匯出備份":p?"瀏覽器資料保護：已啟用（資料較不易被瀏覽器自動清除）":"瀏覽器資料保護：未啟用（瀏覽器未同意保留，請務必定期匯出備份）"}
-  try{
-    var st=navigator.storage;
-    if(!st||!st.persist){show(null);return}
-    st.persisted().then(function(p){return p?true:st.persist()}).then(show).catch(function(){show(null)});
-  }catch(e){show(null)}
-}
-function denOptions(){
-  var b=build(),c={};
-  Object.keys(b.stock).forEach(function(k){var d=b.stock[k].denom;c[d]=c[d]||{t:0,s:0};c[d].t++;if(b.sold[k])c[d].s++});
-  return Object.keys(c).sort(function(x,y){return x-y}).map(function(d){return{den:d,left:c[d].t-c[d].s}});
-}
-function toggleDen(){
-  var m=$("oDenMenu");if(!m.hidden){m.hidden=true;return}
-  var o=denOptions();
-  m.innerHTML=o.length?o.map(function(x){return'<button type="button" class="ddi" data-den="'+esc(x.den)+'">'+esc(x.den)+'V　<span class="mu">庫存 '+x.left+' 張</span></button>'}).join(""):'<div class="mu" style="padding:10px">尚無進貨紀錄</div>';
-  m.hidden=false;
-}
-var editing=null,draft=null,editErr="",openKey=null;
-var NOFIX='autocorrect="off" autocapitalize="none" spellcheck="false"',NUM='inputmode="numeric" '+NOFIX;
-function inp(f,type,extra){return'<input class="ci" '+(type?'type="'+type+'" ':'')+'data-f="'+f+'" value="'+esc(draft&&draft[f])+'" '+(extra||"")+'>'}
-function actCell(t,id){
-  if(editing&&editing.type===t&&editing.id===id)
-    return'<div class="act"><button class="sm" data-save="1">儲存</button><button class="sm" data-cancel="1">取消</button></div>'+(editErr?'<div class="err" style="margin-top:6px;font-size:13px">'+esc(editErr)+'</div>':'');
-  if(openKey!==t+":"+id)return'<button class="sm" data-open="'+t+':'+id+'">編輯</button>';
-  return'<div class="act"><button class="sm" data-mod="'+t+':'+id+'">修改</button><button class="del" data-d'+(t==="in"?"i":"o")+'="'+id+'">刪除</button><button class="sm" data-open="">取消</button></div>';
-}
-function startEdit(k){
-  var p=k.split(":"),t=p[0],id=p[1],rec=(t==="in"?ins:outs).filter(function(x){return x.id===id})[0];
-  if(!rec)return;
-  editing={type:t,id:id};editErr="";openKey=null;
-  draft=t==="in"?{date:rec.date,den:rec.denom,from:rec.from,to:rec.to,note:rec.note||""}
-    :{date:rec.date,den:rec.denom,nums:fmtNums(rec.nums).replace(/–/g,"-").replace(/、/g,", "),seller:rec.seller||"",note:rec.note||""};
-  render();
-}
-function cancelEdit(){editing=null;draft=null;editErr="";openKey=null;render()}
-function saveEdit(){
-  if(!editing||!draft)return;
-  var ed=editing,d=draft;
-  function fail(t){editErr=t;render()}
-  var den=String(d.den).replace(/v/i,"").trim(),i,k,rec,snap;
-  if(ed.type==="out"){
-    var nums=parseNums(String(d.nums)),seller=String(d.seller).trim();
-    if(!d.date||!/^\d+$/.test(den)||!nums||!nums.length)return fail("請填寫日期、面額與正確的編號格式");
-    if(!seller)return fail("請填寫 Seller");
-    var b=build(null,ed.id),seen={};
-    for(i=0;i<nums.length;i++){k=key(den,nums[i]);
-      if(seen[k])return fail("編號 "+nums[i]+" 重複輸入");seen[k]=1;
-      if(!b.stock[k])return fail(den+"V 編號 "+nums[i]+" 沒有進貨紀錄");
-      if(b.sold[k])return fail(den+"V 編號 "+nums[i]+" 已在 "+b.sold[k]+" 賣出")}
-    rec=outs.filter(function(x){return x.id===ed.id})[0];if(!rec){cancelEdit();return}
-    snap=JSON.stringify(rec);
-    rec.date=d.date;rec.denom=den;rec.nums=nums;rec.seller=seller;rec.note=String(d.note).trim();
-    if(!save()){Object.assign(rec,JSON.parse(snap));return fail("儲存失敗，請稍後再試")}
-    editing=null;draft=null;editErr="";openKey=null;render();
-    msg("oMsg","已修改賣出紀錄："+den+"V "+fmtNums(nums)+"（"+nums.length+" 張）");
-  }else{
-    var f=String(d.from).trim(),t=String(d.to).trim();
-    if(!d.date||!/^\d+$/.test(den)||!/^\d+$/.test(f)||!/^\d+$/.test(t))return fail("請填寫日期、面額與編號起迄（數字）");
-    if(t.length<f.length)t=f.slice(0,f.length-t.length)+t;
-    var w=Math.max(3,f.length);f=pad(f,w);t=pad(t,w);
-    if(+t<+f)return fail("編號迄不可小於編號起");
-    var b1=build(ed.id);
-    for(var n=+f;n<=+t;n++){if(b1.stock[key(den,pad(n,w))])return fail(den+"V 編號 "+pad(n,w)+" 已進貨過，請檢查")}
-    rec=ins.filter(function(x){return x.id===ed.id})[0];if(!rec){cancelEdit();return}
-    var b0=build(),ow=Math.max(3,String(rec.from).length);
-    for(var m=+rec.from;m<=+rec.to;m++){var no=pad(m,ow),sd=b0.sold[key(rec.denom,no)];
-      if(sd&&!(den===rec.denom&&+no>=+f&&+no<=+t&&pad(+no,w)===no))return fail(rec.denom+"V 編號 "+no+" 已在 "+sd+" 賣出，修改後的範圍沒有包含它。請先修改或刪除該賣出紀錄")}
-    snap=JSON.stringify(rec);
-    rec.date=d.date;rec.denom=den;rec.from=f;rec.to=t;rec.note=String(d.note).trim();
-    if(!save()){Object.assign(rec,JSON.parse(snap));return fail("儲存失敗，請稍後再試")}
-    editing=null;draft=null;editErr="";openKey=null;render();
-    msg("iMsg","已修改："+den+"V "+f+"–"+t+"（"+(+t-+f+1)+" 張）");
+    tbody.innerHTML = listToShow.map(r => `
+      <tr data-date="${r.date}" onclick="pickRow('${r.date}')">
+        <td><strong>${r.date}</strong></td>
+        <td>${r.day}</td>
+        <td>${r.revenue === "" ? '<span class="badge-empty">-</span>' : fmtNum(r.revenue)}</td>
+        <td>${r.r === "" ? '<span class="badge-empty">-</span>' : fmtNum(r.r)}</td>
+        <td>${r.d === "" ? '<span class="badge-empty">-</span>' : fmtNum(r.d)}</td>
+        <td>${r.v === "" ? '<span class="badge-empty">-</span>' : fmtNum(r.v)}</td>
+        <td><strong>${fmtNum(r.total)}</strong></td>
+        <td>${r.note ? r.note.replace(/</g, "&lt;") : ""}</td>
+      </tr>
+    `).join("");
+
+    highlightActiveRow();
   }
-}
-function draftSet(e){var f=e.target.dataset&&e.target.dataset.f;if(f&&draft)draft[f]=e.target.value}
-document.addEventListener("input",draftSet);
-document.addEventListener("change",draftSet);
-var curDay=today;
-function dayCheck(){
-  var now=dstr(0);
-  if(now===curDay)return;
-  if($("iDate").value===curDay)$("iDate").value=now;
-  if($("oDate").value===curDay)$("oDate").value=now;
-  curDay=now;dismissed=false;render();
-}
-setInterval(dayCheck,180000);
-document.addEventListener("visibilitychange",function(){if(!document.hidden)dayCheck()});
-window.addEventListener("focus",dayCheck);
-load();render();undoRow();persistInit();
+
+  function highlightActiveRow() {
+    const activeDate = toSheetDate(document.getElementById("fDate").value);
+    document.querySelectorAll("#tableBody tr").forEach(tr => {
+      tr.classList.toggle("active-row", tr.dataset.date === activeDate);
+    });
+  }
+
+  function pickRow(dateStr) {
+    document.getElementById("fDate").value = toInputDate(dateStr);
+    onDateChange();
+    document.getElementById("editorCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // 初始化預設日期為今天，查詢區間為近 14 天
+  window.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("fDate").value = getTodayInput();
+    setPresetDays(14);
+    loadData();
+  });
 </script>
 </body>
 </html>
